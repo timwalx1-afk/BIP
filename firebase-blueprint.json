@@ -1,0 +1,127 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Per-user BIP assistant preferences, voice, language, personality, and wake-word settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of owner" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "preferredLanguage": { "type": "string", "description": "BCP-47 language tag e.g. en-US" },
+        "selectedVoiceName": { "type": "string", "description": "Selected Android TTS voice name" },
+        "speechRate": { "type": "number", "description": "TTS speech rate between 0.5 and 2.0" },
+        "speechPitch": { "type": "number", "description": "TTS pitch between 0.5 and 2.0" },
+        "personality": {
+          "type": "string",
+          "enum": ["CONFIDENT_WARM", "CONCISE_TECH", "FRIENDLY_PLAYFUL", "ACADEMIC_TUTOR"]
+        },
+        "wakeWordMode": {
+          "type": "string",
+          "enum": ["OFF", "IN_APP", "BACKGROUND_FGS"]
+        },
+        "customInstructions": { "type": "string", "description": "Optional user custom prompt instructions" },
+        "notificationsEnabled": { "type": "boolean", "description": "Reminder notification preference" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredLanguage",
+        "selectedVoiceName",
+        "speechRate",
+        "speechPitch",
+        "personality",
+        "wakeWordMode",
+        "customInstructions",
+        "notificationsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A voice or text conversation session with BIP.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "preview": { "type": "string" },
+        "languageCode": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "preview", "languageCode", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message turn inside a BIP conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string" },
+        "actionType": { "type": "string" },
+        "actionSummary": { "type": "string" },
+        "actionStatus": { "type": "string", "enum": ["NONE", "PENDING", "EXECUTED", "CANCELLED", "FAILED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-approved personal memory remembered by BIP.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["PREFERENCE", "ROUTINE", "NOTE", "COMMAND"] },
+        "content": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["VOICE", "TEXT", "MANUAL"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "content", "pinned", "source", "createdAt", "updatedAt"]
+    },
+    "TaskReminder": {
+      "title": "TaskReminder",
+      "description": "User task or reminder managed by BIP.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "notes": { "type": "string" },
+        "dueEpochMs": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "alarmId": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "notes", "completed", "alarmId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User settings singleton document (settings)"
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User conversation threads"
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a user conversation"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "User personal memory entries"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskReminder" },
+      "description": "User reminders and tasks"
+    }
+  }
+}

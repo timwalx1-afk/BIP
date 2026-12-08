@@ -1,0 +1,6 @@
+{
+  "name": "BIP",
+  "description": "Personal AI voice and text assistant for Android with voice conversations, personal memory, live weather and news, and device controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

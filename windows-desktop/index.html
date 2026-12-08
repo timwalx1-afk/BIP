@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIP — Windows Desktop Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <h1>BIP</h1>
+          <p class="subtitle">Windows Desktop</p>
+        </div>
+      </div>
+
+      <div class="orb-panel">
+        <canvas id="orbCanvas" width="220" height="220" title="Click to talk or interrupt BIP"></canvas>
+        <p id="orbStatus" class="orb-status">Ready · Ctrl+Shift+B anytime</p>
+        <div class="voice-controls">
+          <button id="micBtn" class="btn-primary">Speak</button>
+          <button id="stopVoiceBtn" class="btn-outline">Stop</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>PC Telemetry</h3>
+        <p id="telemetryText" class="muted">Checking system telemetry...</p>
+      </div>
+
+      <div class="card">
+        <h3>Personal Memory</h3>
+        <div class="memory-input-row">
+          <input id="memoryInput" type="text" placeholder="Add memory note..." />
+          <button id="addMemoryBtn" class="btn-outline">+</button>
+        </div>
+        <ul id="memoryList" class="memory-list"></ul>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace-header">
+        <div>
+          <h2>Assistant Workspace</h2>
+          <span class="badge">Obsidian Plasma UI · Animated Typing Footsteps</span>
+        </div>
+        <button id="newChatBtn" class="btn-outline">New Chat</button>
+      </header>
+
+      <section id="chatFeed" class="chat-feed"></section>
+
+      <div id="footstepsCard" class="footsteps-card hidden">
+        <div class="footsteps-top">
+          <canvas id="footstepsCanvas" width="110" height="28"></canvas>
+          <span id="footstepsLabel" class="footsteps-label">Understanding intent...</span>
+          <span class="typing-cursor"></span>
+        </div>
+        <div id="footstepsTrail" class="footsteps-trail"></div>
+      </div>
+
+      <div id="confirmCard" class="confirm-card hidden">
+        <p id="confirmSummary"></p>
+        <div class="confirm-actions">
+          <button id="cancelActionBtn" class="btn-outline">Cancel</button>
+          <button id="confirmActionBtn" class="btn-primary">Confirm Windows Action</button>
+        </div>
+      </div>
+
+      <footer class="composer">
+        <input id="promptInput" type="text" placeholder="Ask BIP anything, or try 'open calculator', 'search rust docs'..." />
+        <button id="sendBtn" class="btn-primary">Send</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
